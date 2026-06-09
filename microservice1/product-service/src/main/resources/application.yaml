@@ -1,0 +1,30 @@
+server:
+  port: 9092
+spring:
+  application:
+    name: product-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/ecomm_product
+    username: root
+    password: Rajratna@21
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+
+  jpa:
+    hibernate:
+        ddl-auto: create
+        show-sql: false
+        properties:
+          hibernate:
+            dialect: org.hibernate.dialect.MySQL8Dialect
+
+    eureka:
+      client:
+        service-url:
+          default-zone: http://eureka:microservice1@localhost:8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
